@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
 public class RankinController {
 
     @FXML
-    private void switchToPrimary() throws IOException {
-        App.setRoot("primary");
+    private void switchToMenu() throws IOException {
+        App.setRoot("Menu");
     }
 }

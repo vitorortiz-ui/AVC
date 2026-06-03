@@ -123,23 +123,10 @@ public void initialize() {
         return new ParallelTransition(overlayIn, logoOut, logoScaleOut);
     }
 
-  private void transitionToGame() {
+ private void transitionToGame() {
     try {
-
         System.out.println("Carregando Menu.fxml...");
-
-        var url = getClass().getResource("/com/mycompany/avc/Menu.fxml");
-        System.out.println("URL MENU: " + url);
-
-        FXMLLoader loader = new FXMLLoader(url);
-
-        StackPane root = loader.load();
-
-        Scene scene = new Scene(root);
-        primaryStage.setScene(scene);
-
-        root.setOpacity(1.0);
-
+        com.mycompany.avc.App.setRoot("Menu");
     } catch (Exception e) {
         e.printStackTrace();
     }

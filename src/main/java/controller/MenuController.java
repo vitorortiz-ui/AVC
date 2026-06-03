@@ -16,83 +16,23 @@ import javafx.stage.Stage;
 public class MenuController {
  
   @FXML
-private void switchToJornada(ActionEvent event) throws IOException {
-
-    FXMLLoader loader = new FXMLLoader(
-        App.class.getResource("/com/mycompany/avc/Jornada.fxml")
-    );
-
-    Parent root = loader.load();
-
-    Stage stage = (Stage) ((Node) event.getSource())
-            .getScene()
-            .getWindow();
-
-    stage.setScene(new Scene(root));
-
-    stage.show();
-
-    System.out.println("TELA TROCADA");
+private void switchToJornada() throws IOException {
+    App.setRoot("Jornada");
 }
 
 @FXML
-private void switchToSkills(ActionEvent event) throws IOException {
-
-    FXMLLoader loader = new FXMLLoader(
-        App.class.getResource("/com/mycompany/avc/Skills.fxml")
-    );
-
-    Parent root = loader.load();
-
-    Stage stage = (Stage) ((Node) event.getSource())
-            .getScene()
-            .getWindow();
-
-    stage.setScene(new Scene(root));
-
-    stage.show();
-
-    System.out.println("TELA TROCADA");
-}
- 
- @FXML
-private void switchToRanking(ActionEvent event) throws IOException {
-
-    FXMLLoader loader = new FXMLLoader(
-        App.class.getResource("/com/mycompany/avc/Skills.fxml")
-    );
-
-    Parent root = loader.load();
-
-    Stage stage = (Stage) ((Node) event.getSource())
-            .getScene()
-            .getWindow();
-
-    stage.setScene(new Scene(root));
-
-    stage.show();
-
-    System.out.println("TELA TROCADA");
+private void switchToSkills() throws IOException {
+    App.setRoot("Skills");
 }
 
 @FXML
-private void switchToCreditos(ActionEvent event) throws IOException {
+private void switchToRanking() throws IOException {
+    App.setRoot("Ranking");
+}
 
-    FXMLLoader loader = new FXMLLoader(
-        App.class.getResource("/com/mycompany/avc/Skills.fxml")
-    );
-
-    Parent root = loader.load();
-
-    Stage stage = (Stage) ((Node) event.getSource())
-            .getScene()
-            .getWindow();
-
-    stage.setScene(new Scene(root));
-
-    stage.show();
-
-    System.out.println("TELA TROCADA");
+@FXML
+private void switchToCreditos() throws IOException {
+    App.setRoot("Creditos");
 }
     
  @FXML

@@ -6,8 +6,8 @@ import javafx.fxml.FXML;
 
 public class SkillsController {
 
-    @FXML
-    private void switchToSecondary() throws IOException {
-        App.setRoot("secondary");
+     @FXML
+    private void switchToMenu() throws IOException {
+        App.setRoot("Menu");
     }
 }
