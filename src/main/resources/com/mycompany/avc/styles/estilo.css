@@ -1,46 +1,21 @@
-root {
-    -fx-background-image: url("\com\mycompany\avc\imagens\camp_bg.png");
-    -fx-background-size: cover;
-    -fx-background-position: center;
-    -fx-background-repeat: no-repeat;
-}
+
 
 .btn-menu {
-    -fx-background-color: #2a1e0a;
-    -fx-text-fill: #e8c87a;
+    -fx-background-color: #3F2A1E;
+    -fx-text-fill: #FFEEBB;
     -fx-font-weight: bold;
-    -fx-border-color: #f5a623;
+    -fx-border-color: #FFAA33;
     -fx-border-width: 3;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-cursor: hand;
-}
-
-.btn-menu:hover {
-    -fx-background-color: #9b6a1c;
-    -fx-text-fill: #ffffff;
-    -fx-border-color: #f5c842;
-}
-
-.btn-menu:pressed {
-    -fx-background-color: #7a5010;
-    -fx-scale-x: 0.97;
-    -fx-scale-y: 0.97;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
 }
 
 .btn-sair {
-    -fx-background-color: #1a1208;
-    -fx-text-fill: #cc6655;
+    -fx-background-color: #2C211A;
+    -fx-text-fill: #E07A7A;
     -fx-font-weight: bold;
-    -fx-border-color: #6b4a1a;
+    -fx-border-color: #6B5C4A;
     -fx-border-width: 3;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-cursor: hand;
-}
-
-.btn-sair:hover {
-    -fx-background-color: #5a2a20;
-    -fx-text-fill: #ff9988;
-    -fx-border-color: #cc6655;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
 }
