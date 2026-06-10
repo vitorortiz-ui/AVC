@@ -1,0 +1,113 @@
+package controller;
+
+import com.mycompany.avc.App;
+import java.io.IOException;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+
+public class BossController {
+
+    @FXML private Label labelNomeBoss;
+    @FXML private Label labelHpBoss;
+    @FXML private ProgressBar hpBarBoss;
+    @FXML private Label labelHpHeroi;
+    @FXML private ProgressBar hpBarHeroi;
+    @FXML private Label labelLog;
+    @FXML private Button btnAtacar;
+    @FXML private Button btnVoltar;
+    @FXML private Button btnContinuar;
+
+    private int heroiHp;
+    private int heroiHpMax;
+    private int heroiDano;
+    private int heroiSorte;
+
+    private int bossHpMax = 250;
+    private int bossHp = bossHpMax;
+    private int bossDano = 22;
+
+    @FXML
+    public void initialize() {
+        heroiHp = LojaController.heroiHp;
+        heroiHpMax = LojaController.heroiHpMax;
+        heroiDano = LojaController.heroiDano;
+        heroiSorte = LojaController.heroiSorte;
+
+        atualizarTela();
+
+       labelLog.setText("O Michael Jackson bloqueia seu caminho...");
+    }
+
+    @FXML
+    private void atacarBoss() {
+        int danoHeroi = heroiDano + (int)(Math.random() * 8);
+
+        // Chance de crítico baseada na sorte
+        int chanceCritico = 10 + heroiSorte;
+        if ((int)(Math.random() * 100) < chanceCritico) {
+            danoHeroi *= 2;
+            labelLog.setText("🔥 CRÍTICO! Você causou " + danoHeroi + " de dano!");
+        } else {
+            labelLog.setText("Você causou " + danoHeroi + " de dano no boss.");
+        }
+
+        bossHp -= danoHeroi;
+        if (bossHp < 0) bossHp = 0;
+
+        atualizarTela();
+
+        if (bossHp <= 0) {
+            vencer();
+            return;
+        }
+
+        int danoBoss = bossDano + (int)(Math.random() * 10);
+        heroiHp -= danoBoss;
+        if (heroiHp < 0) heroiHp = 0;
+
+        atualizarTela();
+
+        labelLog.setText(labelLog.getText() + "\nMichael Jackson causou " + danoBoss + " de dano.");
+
+        if (heroiHp <= 0) {
+            morrer();
+        }
+    }
+
+    private void vencer() {
+        btnAtacar.setVisible(false);
+        btnContinuar.setVisible(true);
+
+       labelLog.setText("🏆 Você derrotou Michael Jackson!");
+
+        // recompensa extra
+        SkillsController.skillPoints += 3;
+    }
+
+    private void morrer() {
+        btnAtacar.setVisible(false);
+        btnContinuar.setVisible(true);
+        btnContinuar.setText("Voltar ao Acampamento");
+
+        labelLog.setText("💀 Você foi derrotado por Michael Jackson...");    }
+
+    @FXML
+    private void continuar() throws IOException {
+        App.setRoot("Menu");
+    }
+
+    @FXML
+    private void voltarMenu() throws IOException {
+        App.setRoot("Menu");
+    }
+
+    private void atualizarTela() {
+        labelHpBoss.setText("HP: " + bossHp + " / " + bossHpMax);
+        hpBarBoss.setProgress((double) bossHp / bossHpMax);
+
+        labelHpHeroi.setText("Seu HP: " + heroiHp + " / " + heroiHpMax);
+        hpBarHeroi.setProgress((double) heroiHp / heroiHpMax);
+    }
+}

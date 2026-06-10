@@ -28,10 +28,10 @@ public class JornadaController {
     @FXML private Button btnContinuar;
 
     // Stats do herói
-    private int heroiHpMax = 100;
-    private int heroiHp = 100;
-    private int heroiDano = 15;
-    private int heroiSorte = 5;
+private int heroiHpMax = 100 + SkillsController.getBonusVida();
+private int heroiHp    = 100 + SkillsController.getBonusVida();
+private int heroiDano  = 15  + SkillsController.getBonusDano();
+private int heroiSorte = 5   + SkillsController.getBonusSorte();
     private int moedas = 0;
     private int skillPoints = 0;
 
@@ -80,23 +80,28 @@ public class JornadaController {
     @FXML
     private void atacar() {
         // Herói ataca
-        int danoHeroi = heroiDano + (int)(Math.random() * 5);
-        inimigoHp -= danoHeroi;
-        if (inimigoHp < 0) inimigoHp = 0;
-        atualizarHpInimigo();
+       int danoHeroi = heroiDano + (int)(Math.random() * 5);
+inimigoHp -= danoHeroi;
 
-        if (inimigoHp <= 0) {
-            // Inimigo morreu
-            moedas += inimigoMoedas;
-            skillPoints += 1;
-            labelLog.setText("Você derrotou o " + nomesInimigos[inimigoIndex] +
-                    "! +" + inimigoMoedas + " moedas.");
-            atualizarStats();
-            btnAtacar.setVisible(false);
-            btnFugir.setVisible(false);
-            btnContinuar.setVisible(true);
-            return;
-        }
+if (inimigoHp < 0) inimigoHp = 0;
+atualizarHpInimigo();
+
+if (inimigoHp <= 0) {
+    moedas += inimigoMoedas;
+
+    skillPoints += 1;
+    SkillsController.skillPoints += 1;
+
+    labelLog.setText("Você derrotou o " + nomesInimigos[inimigoIndex] +
+            "! +" + inimigoMoedas + " moedas.");
+
+    atualizarStats();
+
+    btnAtacar.setVisible(false);
+    btnFugir.setVisible(false);
+    btnContinuar.setVisible(true);
+    return;
+}
 
         // Inimigo ataca
         int danoInimigo = inimigoDano + (int)(Math.random() * 5);
@@ -112,21 +117,33 @@ public class JornadaController {
         }
     }
 
-    @FXML
-    private void continuar() {
-        encontroAtual++;
+ @FXML
+private void continuar() {
+    System.out.println("CLICOU CONTINUAR");
 
-        if (encontroAtual > totalEncontros) {
-            // Vai para a loja/boss (por enquanto volta ao menu)
-            labelLog.setText("Área concluída! Indo para a loja...");
-            btnContinuar.setDisable(true);
-            // TODO: trocar para tela da loja
-            try { App.setRoot("Menu"); } catch (IOException e) { e.printStackTrace(); }
-            return;
+    encontroAtual++;
+
+    if (encontroAtual > totalEncontros) {
+        System.out.println("TENTANDO ABRIR LOJA");
+
+        LojaController.moedas = moedas;
+        LojaController.heroiHp = heroiHp;
+        LojaController.heroiHpMax = heroiHpMax;
+        LojaController.heroiDano = heroiDano;
+        LojaController.heroiSorte = heroiSorte;
+
+        try {
+            App.setRoot("Loja");
+        } catch (IOException e) {
+            e.printStackTrace();
+            labelLog.setText("Erro ao abrir loja.");
         }
 
-        novoInimigo();
+        return;
     }
+
+    novoInimigo();
+}
 
     @FXML
     private void fugir() throws IOException {
@@ -144,16 +161,19 @@ public class JornadaController {
         labelLog.setText("Inventário em breve!");
     }
 
-    private void morrer() {
-        btnAtacar.setVisible(false);
-        btnFugir.setVisible(false);
-        btnContinuar.setVisible(true);
-        btnContinuar.setText("💀 Voltar ao Acampamento");
-        labelLog.setText("Você morreu... Mas a jornada continua.");
-        btnContinuar.setOnAction(e -> {
-            try { App.setRoot("Menu"); } catch (IOException ex) { ex.printStackTrace(); }
-        });
+  private void morrer() {
+    btnAtacar.setVisible(false);
+    btnFugir.setVisible(false);
+    btnContinuar.setVisible(false);
+
+    labelLog.setText("Você morreu... Voltando ao acampamento.");
+
+    try {
+        App.setRoot("Menu");
+    } catch (IOException e) {
+        e.printStackTrace();
     }
+}
 
     private void atualizarHpInimigo() {
         hpBarInimigo.setProgress((double) inimigoHp / inimigoHpMax);

@@ -1,16 +1,125 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SkillsController">
-   <children>
-      <Label text="Skills" />
-      <Button fx:id="Menu" text="Voltar" onAction="#switchToMenu"/>
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-</VBox>
+<AnchorPane prefWidth="1280" prefHeight="720"
+            style="-fx-background-color: #1a1a2e;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.SkillsController">
+
+    <!-- TOPO -->
+    <VBox layoutX="0" layoutY="0" prefWidth="1280" prefHeight="90"
+          alignment="CENTER"
+          style="-fx-background-color: #0f0f1a; -fx-padding: 10;">
+        <Label text="✨ Meta-Upgrades"
+               style="-fx-text-fill: #FFCC66; -fx-font-weight: bold;">
+            <font><Font name="Serif" size="36.0"/></font>
+        </Label>
+        <Label text="Melhore seu herói permanentemente entre as runs"
+               style="-fx-text-fill: #aaa;">
+            <font><Font size="14.0"/></font>
+        </Label>
+    </VBox>
+
+    <!-- SKILL POINTS DISPONÍVEIS -->
+    <Label fx:id="labelSkillPoints" text="✨ Skill Points: 0"
+           layoutX="490" layoutY="110"
+           style="-fx-text-fill: #FFCC66; -fx-font-weight: bold;">
+        <font><Font size="24.0"/></font>
+    </Label>
+
+    <!-- CARDS DE UPGRADES -->
+    <HBox layoutX="140" layoutY="180" spacing="60" prefWidth="1000">
+
+        <!-- VIDA -->
+        <VBox prefWidth="280" prefHeight="320" alignment="CENTER" spacing="12"
+              style="-fx-background-color: #2a2a3e; -fx-background-radius: 14;
+                     -fx-padding: 25; -fx-border-color: #cc3333; -fx-border-radius: 14;">
+            <Label text="❤️ Vida" style="-fx-text-fill: #ff6666; -fx-font-weight: bold;">
+                <font><Font size="26.0"/></font>
+            </Label>
+            <Label text="Aumenta o HP máximo do herói" style="-fx-text-fill: #aaa; -fx-text-alignment: center;" wrapText="true">
+                <font><Font size="13.0"/></font>
+            </Label>
+            <Label fx:id="labelNivelVida" text="Nível: 0"
+                   style="-fx-text-fill: #888;"><font><Font size="14.0"/></font></Label>
+            <Label fx:id="labelBonusVida" text="+0 HP"
+                   style="-fx-text-fill: #ff9999;"><font><Font size="16.0"/></font></Label>
+            <Label text="Custo: 1 SP por nível"
+                   style="-fx-text-fill: #FFCC66;"><font><Font size="13.0"/></font></Label>
+            <Button fx:id="btnUpVida" text="⬆ Melhorar (+10 HP)"
+                    onAction="#upgradeVida"
+                    prefWidth="220" prefHeight="42"
+                    style="-fx-background-color: #cc3333; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 8;
+                           -fx-font-size: 14px;"/>
+        </VBox>
+
+        <!-- DANO -->
+        <VBox prefWidth="280" prefHeight="320" alignment="CENTER" spacing="12"
+              style="-fx-background-color: #2a2a3e; -fx-background-radius: 14;
+                     -fx-padding: 25; -fx-border-color: #cc6600; -fx-border-radius: 14;">
+            <Label text="⚔️ Dano" style="-fx-text-fill: #ff9966; -fx-font-weight: bold;">
+                <font><Font size="26.0"/></font>
+            </Label>
+            <Label text="Aumenta o dano base do herói" style="-fx-text-fill: #aaa; -fx-text-alignment: center;" wrapText="true">
+                <font><Font size="13.0"/></font>
+            </Label>
+            <Label fx:id="labelNivelDano" text="Nível: 0"
+                   style="-fx-text-fill: #888;"><font><Font size="14.0"/></font></Label>
+            <Label fx:id="labelBonusDano" text="+0 Dano"
+                   style="-fx-text-fill: #ffcc99;"><font><Font size="16.0"/></font></Label>
+            <Label text="Custo: 1 SP por nível"
+                   style="-fx-text-fill: #FFCC66;"><font><Font size="13.0"/></font></Label>
+            <Button fx:id="btnUpDano" text="⬆ Melhorar (+5 Dano)"
+                    onAction="#upgradeDano"
+                    prefWidth="220" prefHeight="42"
+                    style="-fx-background-color: #cc6600; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 8;
+                           -fx-font-size: 14px;"/>
+        </VBox>
+
+        <!-- SORTE -->
+        <VBox prefWidth="280" prefHeight="320" alignment="CENTER" spacing="12"
+              style="-fx-background-color: #2a2a3e; -fx-background-radius: 14;
+                     -fx-padding: 25; -fx-border-color: #226622; -fx-border-radius: 14;">
+            <Label text="🍀 Sorte" style="-fx-text-fill: #66ff66; -fx-font-weight: bold;">
+                <font><Font size="26.0"/></font>
+            </Label>
+            <Label text="Aumenta a chance de loot raro" style="-fx-text-fill: #aaa; -fx-text-alignment: center;" wrapText="true">
+                <font><Font size="13.0"/></font>
+            </Label>
+            <Label fx:id="labelNivelSorte" text="Nível: 0"
+                   style="-fx-text-fill: #888;"><font><Font size="14.0"/></font></Label>
+            <Label fx:id="labelBonusSorte" text="+0 Sorte"
+                   style="-fx-text-fill: #99ff99;"><font><Font size="16.0"/></font></Label>
+            <Label text="Custo: 1 SP por nível"
+                   style="-fx-text-fill: #FFCC66;"><font><Font size="13.0"/></font></Label>
+            <Button fx:id="btnUpSorte" text="⬆ Melhorar (+3 Sorte)"
+                    onAction="#upgradeSorte"
+                    prefWidth="220" prefHeight="42"
+                    style="-fx-background-color: #226622; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 8;
+                           -fx-font-size: 14px;"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- LOG -->
+    <Label fx:id="labelLog" text=""
+           layoutX="40" layoutY="540" prefWidth="1200" alignment="CENTER"
+           style="-fx-text-fill: #66ff66; -fx-font-size: 16px;"/>
+
+    <!-- BOTÃO VOLTAR -->
+    <Button text="← Voltar ao Acampamento" onAction="#switchToMenu"
+            layoutX="490" layoutY="620" prefWidth="300" prefHeight="50"
+            style="-fx-background-color: #333; -fx-text-fill: #aaa;
+                   -fx-background-radius: 8; -fx-font-size: 16px;"/>
+
+</AnchorPane>

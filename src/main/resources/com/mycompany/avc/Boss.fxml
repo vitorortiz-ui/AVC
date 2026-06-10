@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefWidth="1280" prefHeight="720"
+            style="-fx-background-color: #120b16;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.BossController">
+
+   <Label text="☠️ BOSS"
+           layoutX="500" layoutY="40"
+           style="-fx-text-fill: #ff4444; -fx-font-weight: bold;">
+        <font><Font size="42"/></font>
+    </Label>
+
+    <VBox layoutX="390" layoutY="130" prefWidth="500" alignment="CENTER" spacing="15">
+        <Label fx:id="labelNomeBoss" text="Michael Jackson"
+               style="-fx-text-fill: #ff6666; -fx-font-weight: bold;">
+            <font><Font size="34"/></font>
+        </Label>
+
+        <ProgressBar fx:id="hpBarBoss" prefWidth="420" progress="1.0"
+                     style="-fx-accent: #cc0000;"/>
+
+        <Label fx:id="labelHpBoss" text="HP: 250 / 250"
+               style="-fx-text-fill: #ff9999;">
+            <font><Font size="18"/></font>
+        </Label>
+    </VBox>
+
+    <Label fx:id="labelLog"
+           text="O Rei Esqueleto aparece diante de você..."
+           layoutX="190" layoutY="330" prefWidth="900"
+           alignment="CENTER" wrapText="true"
+           style="-fx-text-fill: #ddd; -fx-background-color: #1f1428; -fx-padding: 15; -fx-background-radius: 10;">
+        <font><Font size="18"/></font>
+    </Label>
+
+    <VBox layoutX="420" layoutY="450" prefWidth="440" alignment="CENTER" spacing="10">
+        <Label fx:id="labelHpHeroi" text="Seu HP: 100 / 100"
+               style="-fx-text-fill: #66ccff;">
+            <font><Font size="18"/></font>
+        </Label>
+
+        <ProgressBar fx:id="hpBarHeroi" prefWidth="360" progress="1.0"
+                     style="-fx-accent: #0077cc;"/>
+    </VBox>
+
+    <HBox layoutX="360" layoutY="570" spacing="25">
+        <Button fx:id="btnAtacar" text="⚔️ Atacar Boss" onAction="#atacarBoss"
+                prefWidth="220" prefHeight="55"
+                style="-fx-background-color: #cc3300; -fx-text-fill: white; -fx-font-size: 18px;"/>
+
+        <Button fx:id="btnVoltar" text="🏕️ Voltar ao Menu" onAction="#voltarMenu"
+                prefWidth="220" prefHeight="55"
+                style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-size: 18px;"/>
+
+        <Button fx:id="btnContinuar" text="Continuar" onAction="#continuar"
+                prefWidth="220" prefHeight="55" visible="false"
+                style="-fx-background-color: #226622; -fx-text-fill: white; -fx-font-size: 18px;"/>
+    </HBox>
+
+</AnchorPane>
