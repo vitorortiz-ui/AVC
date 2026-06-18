@@ -6,27 +6,19 @@ import java.util.List;
 
 public class CSVExporter {
 
-   public static void exportar(
-           List<String> ranking
-   ) {
+   public static void exportar(List<String> ranking) {
+    try {
+        FileWriter writer = new FileWriter("ranking.csv");
+        writer.write("Jogador,Pontuacao,Kills,BossesDerrotados\n");
 
-       try {
+        for (String linha : ranking) {
+            String[] partes = linha.split("\\|");
+            writer.write(String.join(",", partes) + "\n");
+        }
 
-           FileWriter writer =
-                   new FileWriter("ranking.csv");
-
-           writer.write("Jogador,Pontos\n");
-
-           for (String linha : ranking) {
-
-               writer.write(linha + "\n");
-           }
-
-           writer.close();
-
-       } catch (Exception e) {
-
-           e.printStackTrace();
-       }
-   }
+        writer.close();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
 }

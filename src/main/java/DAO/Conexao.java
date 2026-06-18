@@ -10,7 +10,7 @@ public class Conexao {
             "jdbc:postgresql://localhost:5432/avc";
 
     private static final String USER = "postgres";
-    private static final String PASSWORD = "postgresql";
+    private static final String PASSWORD = "1234";
 
     public static Connection getConnection() {
 

@@ -5,7 +5,7 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-
+import DAO.PlayerDAO;
 public class SkillsController {
 
     @FXML private Label labelSkillPoints;
@@ -29,70 +29,102 @@ public class SkillsController {
     public static int getBonusVida()  { return nivelVida * 10; }
     public static int getBonusDano()  { return nivelDano * 5; }
     public static int getBonusSorte() { return nivelSorte * 3; }
-
+private int getCustoProximoNivel(int nivelAtual) {
+    return (nivelAtual + 1) * 2;
+} 
     @FXML
     public void initialize() {
         atualizar();
     }
 
     @FXML
-    private void upgradeVida() {
-        if (skillPoints < 1) {
-            labelLog.setText("❌ Skill Points insuficientes!");
-            labelLog.setStyle("-fx-text-fill: #ff4444; -fx-font-size: 16px;");
-            return;
-        }
-        skillPoints--;
-        nivelVida++;
-        labelLog.setText("❤️ Vida melhorada! +" + getBonusVida() + " HP total.");
-        labelLog.setStyle("-fx-text-fill: #66ff66; -fx-font-size: 16px;");
-        atualizar();
-    }
 
+private void upgradeVida() {
+    int custo = getCustoProximoNivel(nivelVida);
+    if (skillPoints < custo) {
+        labelLog.setText("❌ Você precisa de " + custo + " Skill Points para o próximo nível!");
+        labelLog.setStyle("-fx-text-fill: #ff4444; -fx-font-size: 16px;");
+        return; 
+    }
+    skillPoints -= custo;
+    nivelVida++;
+    labelLog.setText("❤️ Vida melhorada! +" + getBonusVida() + " HP total.");
+    labelLog.setStyle("-fx-text-fill: #66ff66; -fx-font-size: 16px;");
+    atualizar();
+    salvarProgresso();
+}
+
+@FXML
+private void upgradeDano() {
+    int custo = getCustoProximoNivel(nivelDano);
+    if (skillPoints < custo) {
+        labelLog.setText("❌ Você precisa de " + custo + " Skill Points para o próximo nível!");
+        labelLog.setStyle("-fx-text-fill: #ff4444; -fx-font-size: 16px;");
+        return;
+    }
+    skillPoints -= custo;
+    nivelDano++;
+    labelLog.setText("⚔️ Dano melhorado! +" + getBonusDano() + " Dano total.");
+    labelLog.setStyle("-fx-text-fill: #66ff66; -fx-font-size: 16px;");
+    atualizar();
+    salvarProgresso();
+}
+
+@FXML
+private void upgradeSorte() {
+    int custo = getCustoProximoNivel(nivelSorte);
+    if (skillPoints < custo) {
+        labelLog.setText("❌ Você precisa de " + custo + " Skill Points para o próximo nível!");
+        labelLog.setStyle("-fx-text-fill: #ff4444; -fx-font-size: 16px;");
+        return;
+    }
+    skillPoints -= custo;
+    nivelSorte++;
+    labelLog.setText("🍀 Sorte melhorada! +" + getBonusSorte() + " Sorte total.");
+    labelLog.setStyle("-fx-text-fill: #66ff66; -fx-font-size: 16px;");
+    atualizar();
+    salvarProgresso();
+}
+ 
     @FXML
-    private void upgradeDano() {
-        if (skillPoints < 1) {
-            labelLog.setText("❌ Skill Points insuficientes!");
-            labelLog.setStyle("-fx-text-fill: #ff4444; -fx-font-size: 16px;");
-            return;
-        }
-        skillPoints--;
-        nivelDano++;
-        labelLog.setText("⚔️ Dano melhorado! +" + getBonusDano() + " Dano total.");
-        labelLog.setStyle("-fx-text-fill: #66ff66; -fx-font-size: 16px;");
-        atualizar();
-    }
+    private void salvarProgresso() {
+    model.Player player = LoginController.playerAtual;
+    if (player == null) return;
 
-    @FXML
-    private void upgradeSorte() {
-        if (skillPoints < 1) {
-            labelLog.setText("❌ Skill Points insuficientes!");
-            labelLog.setStyle("-fx-text-fill: #ff4444; -fx-font-size: 16px;");
-            return;
-        }
-        skillPoints--;
-        nivelSorte++;
-        labelLog.setText("🍀 Sorte melhorada! +" + getBonusSorte() + " Sorte total.");
-        labelLog.setStyle("-fx-text-fill: #66ff66; -fx-font-size: 16px;");
-        atualizar();
-    }
+    player.setSkillPoints(skillPoints);
+    player.setMetaVida(nivelVida);
+    player.setMetaDano(nivelDano);
+    player.setMetaSorte(nivelSorte);
 
+    new PlayerDAO().atualizarSkills(player);
+}
     @FXML
     private void switchToMenu() throws IOException {
         App.setRoot("Menu");
     }
 
     private void atualizar() {
-        labelSkillPoints.setText("✨ Skill Points: " + skillPoints);
-        labelNivelVida.setText("Nível: " + nivelVida);
-        labelBonusVida.setText("+" + getBonusVida() + " HP");
-        labelNivelDano.setText("Nível: " + nivelDano);
-        labelBonusDano.setText("+" + getBonusDano() + " Dano");
-        labelNivelSorte.setText("Nível: " + nivelSorte);
-        labelBonusSorte.setText("+" + getBonusSorte() + " Sorte");
+    labelSkillPoints.setText("✨ Skill Points: " + skillPoints);
 
-        btnUpVida.setDisable(skillPoints < 1);
-        btnUpDano.setDisable(skillPoints < 1);
-        btnUpSorte.setDisable(skillPoints < 1);
-    }
+    int custoVida = getCustoProximoNivel(nivelVida);
+    int custoDano = getCustoProximoNivel(nivelDano);
+    int custoSorte = getCustoProximoNivel(nivelSorte);
+
+    labelNivelVida.setText("Nível: " + nivelVida);
+    labelBonusVida.setText("+" + getBonusVida() + " HP");
+
+    labelNivelDano.setText("Nível: " + nivelDano);
+    labelBonusDano.setText("+" + getBonusDano() + " Dano");
+
+    labelNivelSorte.setText("Nível: " + nivelSorte);
+    labelBonusSorte.setText("+" + getBonusSorte() + " Sorte");
+
+    btnUpVida.setText("⬆ Melhorar (Custo: " + custoVida + " SP)");
+    btnUpDano.setText("⬆ Melhorar (Custo: " + custoDano + " SP)");
+    btnUpSorte.setText("⬆ Melhorar (Custo: " + custoSorte + " SP)");
+
+    btnUpVida.setDisable(skillPoints < custoVida);
+    btnUpDano.setDisable(skillPoints < custoDano);
+    btnUpSorte.setDisable(skillPoints < custoSorte);
+}
 }

@@ -1,17 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RankinController">
-    <children>
-        <Label text="Secondary View" />
-        
-        <Button fx:id="Menu" text="Voltar" onAction="#switchToMenu" />
-    </children>
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-</VBox>
+<AnchorPane prefWidth="1280" prefHeight="720"
+            style="-fx-background-color: #1a1a2e;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.RankinController">
+
+    <VBox layoutX="0" layoutY="0" prefWidth="1280" prefHeight="100"
+          alignment="CENTER"
+          style="-fx-background-color: #0f0f1a; -fx-padding: 10;">
+        <Label text="🏆 Ranking" style="-fx-text-fill: #FFCC66; -fx-font-weight: bold;">
+            <font><Font name="Serif" size="36.0"/></font>
+        </Label>
+        <Label text="Os maiores heróis de An Average Campaign"
+               style="-fx-text-fill: #aaa;">
+            <font><Font size="14.0"/></font>
+        </Label>
+    </VBox> 
+
+    <ScrollPane layoutX="290" layoutY="130" prefWidth="700" prefHeight="450"
+                style="-fx-background-color: transparent;" fitToWidth="true">
+        <VBox fx:id="listaRanking" spacing="10" style="-fx-padding: 10;"/>
+    </ScrollPane>
+
+    <Button text="📁 Exportar CSV" onAction="#exportarCSV"
+            layoutX="390" layoutY="600" prefWidth="220" prefHeight="45"
+            style="-fx-background-color: #226622; -fx-text-fill: white;
+                   -fx-font-weight: bold; -fx-background-radius: 8;
+                   -fx-font-size: 15px;"/>
+
+    <Button text="← Voltar ao Acampamento" onAction="#voltarMenu"
+            layoutX="670" layoutY="600" prefWidth="260" prefHeight="45"
+            style="-fx-background-color: #333; -fx-text-fill: #aaa;
+                   -fx-background-radius: 8; -fx-font-size: 15px;"/>
+
+</AnchorPane>

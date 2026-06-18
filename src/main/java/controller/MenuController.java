@@ -17,9 +17,14 @@ public class MenuController {
  
   @FXML
 private void switchToJornada() throws IOException {
+    model.Inventario.limpar();
+    LojaController.moedas = 0;
+    LojaController.heroiHp = 100 + SkillsController.getBonusVida();
+    LojaController.heroiHpMax = 100 + SkillsController.getBonusVida();
+    LojaController.heroiDano = 15 + SkillsController.getBonusDano();
+    LojaController.heroiSorte = 5 + SkillsController.getBonusSorte();
     App.setRoot("Jornada");
 }
-
 @FXML
 private void switchToSkills() throws IOException {
     App.setRoot("Skills");
@@ -27,14 +32,14 @@ private void switchToSkills() throws IOException {
 
 @FXML
 private void switchToRanking() throws IOException {
-    App.setRoot("Ranking");
+    App.setRoot("Ranking"); 
 }
 
 @FXML
 private void switchToCreditos() throws IOException {
     App.setRoot("Creditos");
 }
-    
+     
  @FXML
 private void sairDoJogo() {
     System.exit(0);
