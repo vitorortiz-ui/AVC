@@ -126,7 +126,7 @@ public void initialize() {
  private void transitionToGame() {
     try {
         System.out.println("Carregando Menu.fxml...");
-       com.mycompany.avc.App.setRoot("Login");
+        com.mycompany.avc.App.setRoot("Menu");
     } catch (Exception e) {
         e.printStackTrace();
     }

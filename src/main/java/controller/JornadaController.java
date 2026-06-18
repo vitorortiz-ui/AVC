@@ -52,20 +52,11 @@ private int heroiSorte = 5   + SkillsController.getBonusSorte();
     private int inimigoDano;
     private int inimigoMoedas;
 
-   @FXML
-public void initialize() {
-    System.out.println("=== NOVA JORNADA INICIADA ===");
-    System.out.println("heroiDano: " + heroiDano);
-    System.out.println("heroiHpMax: " + heroiHpMax);
-    System.out.println("heroiSorte: " + heroiSorte);
-    System.out.println("Inventario.arma: " + model.Inventario.arma);
-    System.out.println("Inventario.armadura: " + model.Inventario.armadura);
-    System.out.println("Inventario.bota: " + model.Inventario.bota);
-    System.out.println("Inventario.capacete: " + model.Inventario.capacete);
-
-    atualizarStats();
-    novoInimigo();
-}
+    @FXML
+    public void initialize() {
+        atualizarStats();
+        novoInimigo();
+    }
 
     private void novoInimigo() {
         inimigoIndex = (int) (Math.random() * nomesInimigos.length);
@@ -164,37 +155,13 @@ private void continuar() {
         App.setRoot("Menu");
     }
 
-   @FXML
-private void abrirInventario() {
-    try {
-        javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
-            getClass().getResource("/com/mycompany/avc/Inventario.fxml")
-        );
-        javafx.scene.Parent root = loader.load();
-        javafx.stage.Stage stage = new javafx.stage.Stage();
-        stage.setTitle("Inventário");
-        stage.setScene(new javafx.scene.Scene(root));
-        stage.show();
-    } catch (Exception e) {
-        e.printStackTrace();
+    @FXML
+    private void abrirInventario() {
+        // TODO: abrir inventário em novo Stage
+        labelLog.setText("Inventário em breve!");
     }
-}
 
- private void morrer() {
-    model.Inventario.limpar();
-
-    // Reseta também os estáticos da Loja
-    LojaController.heroiHp = 100 + SkillsController.getBonusVida();
-    LojaController.heroiHpMax = 100 + SkillsController.getBonusVida();
-    LojaController.heroiDano = 15 + SkillsController.getBonusDano();
-    LojaController.heroiSorte = 5 + SkillsController.getBonusSorte();
-    LojaController.moedas = 0;
-
-    heroiHpMax = 100 + SkillsController.getBonusVida();
-    heroiHp    = heroiHpMax;
-    heroiDano  = 15 + SkillsController.getBonusDano();
-    heroiSorte = 5  + SkillsController.getBonusSorte();
-
+  private void morrer() {
     btnAtacar.setVisible(false);
     btnFugir.setVisible(false);
     btnContinuar.setVisible(false);

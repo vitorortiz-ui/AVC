@@ -35,12 +35,10 @@ public class LojaController {
         "\"Armadura real pra um guerreiro real, drop it like it's hot!\""
     };
 
-  @FXML
-public void initialize() {
-    System.out.println("=== LOJA ABERTA ===");
-    System.out.println("Inventario.arma: " + model.Inventario.arma);
-    atualizarMoedas();
-}
+    @FXML
+    public void initialize() {
+        atualizarMoedas();
+    }
 
     @FXML
     private void comprarItem1() { comprar(0, 10, 0, 0); }
@@ -54,37 +52,30 @@ public void initialize() {
     @FXML
     private void comprarItem4() { comprar(3, 0, 40, 0); }
 
-   private void comprar(int index, int dano, int vida, int sorte) {
-    System.out.println("=== COMPRANDO ITEM " + index + " ===");
-    System.out.println("Inventario.arma ANTES: " + model.Inventario.arma);
-       if (moedas < precos[index]) {
-        labelLog.setText("❌ Moedas insuficientes para " + nomes[index] + "!");
-        labelLog.setStyle("-fx-text-fill: #ff4444; -fx-font-size: 16px;");
-        return;
+    private void comprar(int index, int dano, int vida, int sorte) {
+        if (moedas < precos[index]) {
+            labelLog.setText("❌ Moedas insuficientes para " + nomes[index] + "!");
+            labelLog.setStyle("-fx-text-fill: #ff4444; -fx-font-size: 16px;");
+            return;
+        }
+        moedas -= precos[index];
+        heroiDano += dano;
+        heroiHpMax += vida;
+        heroiHp = Math.min(heroiHp + vida, heroiHpMax);
+        heroiSorte += sorte;
+
+        atualizarMoedas();
+        labelLog.setText(falas[index]);
+        labelLog.setStyle("-fx-text-fill: #66ff66; -fx-font-size: 15px;");
+
+        // Desabilita botão após compra
+        switch (index) {
+            case 0 -> btnComprar1.setDisable(true);
+            case 1 -> btnComprar2.setDisable(true);
+            case 2 -> btnComprar3.setDisable(true);
+            case 3 -> btnComprar4.setDisable(true);
+        }
     }
-    moedas -= precos[index];
-
-    String[] tipos = {"ARMA", "CAPACETE", "BOTA", "ARMADURA"};
-    String[] raridades = {"Comum", "Raro", "Raro", "Épico"};
-    model.Item item = new model.Item(nomes[index], tipos[index], dano, vida, sorte, raridades[index]);
-    model.Inventario.equipar(item);
-
-    heroiDano += dano;
-    heroiHpMax += vida;
-    heroiHp = Math.min(heroiHp + vida, heroiHpMax);
-    heroiSorte += sorte;
-
-    atualizarMoedas();
-    labelLog.setText(falas[index]);
-    labelLog.setStyle("-fx-text-fill: #66ff66; -fx-font-size: 15px;");
-
-    switch (index) {
-        case 0 -> btnComprar1.setDisable(true);
-        case 1 -> btnComprar2.setDisable(true);
-        case 2 -> btnComprar3.setDisable(true);
-        case 3 -> btnComprar4.setDisable(true);
-    }
-}
 
     @FXML
     private void continuarParaBoss() throws IOException {
