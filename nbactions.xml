@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+    <action>
+        <actionName>run</actionName>
+        <goals>
+            <goal>javafx:run</goal>
+        </goals>
+        <properties>
+            <exec.vmArgs>-DJAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64</exec.vmArgs>
+        </properties>
+    </action>
+    <action>
+        <actionName>debug</actionName>
+        <goals>
+            <goal>javafx:run@debug</goal>
+        </goals>
+    </action>
+</actions>

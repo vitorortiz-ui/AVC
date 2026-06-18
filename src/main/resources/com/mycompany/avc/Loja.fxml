@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefWidth="1280" prefHeight="720"
+            style="-fx-background-color: #1a1a2e;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.LojaController">
+
+    <!-- TOPO -->
+    <VBox layoutX="0" layoutY="0" prefWidth="1280" prefHeight="100"
+          alignment="CENTER"
+          style="-fx-background-color: #0f0f1a; -fx-padding: 10;">
+        <Label text="🛒 Loja do Snoop Dogg"
+               style="-fx-text-fill: #FFCC66; -fx-font-weight: bold;">
+            <font><Font name="Serif" size="36.0"/></font>
+        </Label>
+      <Label fx:id="labelFalaSnoop"
+       text="Yo, what's up homie... compra logo essa bagaça aí, fo shizzle!"
+       style="-fx-text-fill: #aaa; -fx-font-style: italic;">
+            <font><Font size="15.0"/></font>
+        </Label>
+    </VBox>
+
+    <!-- MOEDAS -->
+    <Label fx:id="labelMoedas" text="💰 0 moedas"
+           layoutX="50" layoutY="120"
+           style="-fx-text-fill: #FFD700; -fx-font-weight: bold;">
+        <font><Font size="20.0"/></font>
+    </Label>
+
+    <!-- ITENS DA LOJA -->
+    <HBox layoutX="40" layoutY="170" spacing="30" prefWidth="1200">
+
+        <!-- Item 1 -->
+        <VBox fx:id="cardItem1" prefWidth="260" prefHeight="300"
+              alignment="CENTER" spacing="10"
+              style="-fx-background-color: #2a2a3e; -fx-background-radius: 12;
+                     -fx-padding: 20; -fx-border-color: #444; -fx-border-radius: 12;">
+            <Label fx:id="labelNomeItem1" text="Espada Enferrujada"
+                   style="-fx-text-fill: white; -fx-font-weight: bold;">
+                <font><Font size="18.0"/></font>
+            </Label>
+            <Label fx:id="labelTipoItem1" text="🗡️ ARMA"
+                   style="-fx-text-fill: #aaa;"><font><Font size="13.0"/></font></Label>
+            <Label fx:id="labelStatsItem1" text="⚔️ +10 Dano"
+                   style="-fx-text-fill: #ff9966;"><font><Font size="14.0"/></font></Label>
+            <Label fx:id="labelRaridadeItem1" text="Comum"
+                   style="-fx-text-fill: #888;"><font><Font size="13.0"/></font></Label>
+            <Label fx:id="labelPrecoItem1" text="💰 30 moedas"
+                   style="-fx-text-fill: #FFD700;"><font><Font size="15.0"/></font></Label>
+            <Button fx:id="btnComprar1" text="Comprar" onAction="#comprarItem1"
+                    prefWidth="160" prefHeight="40"
+                    style="-fx-background-color: #FFCC66; -fx-text-fill: #1a1a2e;
+                           -fx-font-weight: bold; -fx-background-radius: 8;
+                           -fx-font-size: 15px;"/>
+        </VBox>
+
+        <!-- Item 2 -->
+        <VBox fx:id="cardItem2" prefWidth="260" prefHeight="300"
+              alignment="CENTER" spacing="10"
+              style="-fx-background-color: #2a2a3e; -fx-background-radius: 12;
+                     -fx-padding: 20; -fx-border-color: #444; -fx-border-radius: 12;">
+            <Label fx:id="labelNomeItem2" text="Capacete Sombrio"
+                   style="-fx-text-fill: white; -fx-font-weight: bold;">
+                <font><Font size="18.0"/></font>
+            </Label>
+            <Label fx:id="labelTipoItem2" text="🪖 CAPACETE"
+                   style="-fx-text-fill: #aaa;"><font><Font size="13.0"/></font></Label>
+            <Label fx:id="labelStatsItem2" text="❤️ +15 Vida  🍀 +2 Sorte"
+                   style="-fx-text-fill: #ff9966;"><font><Font size="14.0"/></font></Label>
+            <Label fx:id="labelRaridadeItem2" text="Raro"
+                   style="-fx-text-fill: #4488ff;"><font><Font size="13.0"/></font></Label>
+            <Label fx:id="labelPrecoItem2" text="💰 50 moedas"
+                   style="-fx-text-fill: #FFD700;"><font><Font size="15.0"/></font></Label>
+            <Button fx:id="btnComprar2" text="Comprar" onAction="#comprarItem2"
+                    prefWidth="160" prefHeight="40"
+                    style="-fx-background-color: #FFCC66; -fx-text-fill: #1a1a2e;
+                           -fx-font-weight: bold; -fx-background-radius: 8;
+                           -fx-font-size: 15px;"/>
+        </VBox>
+
+        <!-- Item 3 -->
+        <VBox fx:id="cardItem3" prefWidth="260" prefHeight="300"
+              alignment="CENTER" spacing="10"
+              style="-fx-background-color: #2a2a3e; -fx-background-radius: 12;
+                     -fx-padding: 20; -fx-border-color: #444; -fx-border-radius: 12;">
+            <Label fx:id="labelNomeItem3" text="Botas do Viajante"
+                   style="-fx-text-fill: white; -fx-font-weight: bold;">
+                <font><Font size="18.0"/></font>
+            </Label>
+            <Label fx:id="labelTipoItem3" text="👢 BOTA"
+                   style="-fx-text-fill: #aaa;"><font><Font size="13.0"/></font></Label>
+            <Label fx:id="labelStatsItem3" text="❤️ +5 Vida  🍀 +5 Sorte"
+                   style="-fx-text-fill: #ff9966;"><font><Font size="14.0"/></font></Label>
+            <Label fx:id="labelRaridadeItem3" text="Raro"
+                   style="-fx-text-fill: #4488ff;"><font><Font size="13.0"/></font></Label>
+            <Label fx:id="labelPrecoItem3" text="💰 45 moedas"
+                   style="-fx-text-fill: #FFD700;"><font><Font size="15.0"/></font></Label>
+            <Button fx:id="btnComprar3" text="Comprar" onAction="#comprarItem3"
+                    prefWidth="160" prefHeight="40"
+                    style="-fx-background-color: #FFCC66; -fx-text-fill: #1a1a2e;
+                           -fx-font-weight: bold; -fx-background-radius: 8;
+                           -fx-font-size: 15px;"/>
+        </VBox>
+
+        <!-- Item 4 -->
+        <VBox fx:id="cardItem4" prefWidth="260" prefHeight="300"
+              alignment="CENTER" spacing="10"
+              style="-fx-background-color: #2a2a3e; -fx-background-radius: 12;
+                     -fx-padding: 20; -fx-border-color: #9944ff; -fx-border-radius: 12;">
+            <Label fx:id="labelNomeItem4" text="Armadura Real"
+                   style="-fx-text-fill: #cc88ff; -fx-font-weight: bold;">
+                <font><Font size="18.0"/></font>
+            </Label>
+            <Label fx:id="labelTipoItem4" text="🛡️ ARMADURA"
+                   style="-fx-text-fill: #aaa;"><font><Font size="13.0"/></font></Label>
+            <Label fx:id="labelStatsItem4" text="❤️ +40 Vida"
+                   style="-fx-text-fill: #ff9966;"><font><Font size="14.0"/></font></Label>
+            <Label fx:id="labelRaridadeItem4" text="✨ Épico"
+                   style="-fx-text-fill: #cc88ff;"><font><Font size="13.0"/></font></Label>
+            <Label fx:id="labelPrecoItem4" text="💰 120 moedas"
+                   style="-fx-text-fill: #FFD700;"><font><Font size="15.0"/></font></Label>
+            <Button fx:id="btnComprar4" text="Comprar" onAction="#comprarItem4"
+                    prefWidth="160" prefHeight="40"
+                    style="-fx-background-color: #cc88ff; -fx-text-fill: #1a1a2e;
+                           -fx-font-weight: bold; -fx-background-radius: 8;
+                           -fx-font-size: 15px;"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- LOG DE COMPRA -->
+    <Label fx:id="labelLog" text=""
+           layoutX="40" layoutY="510" prefWidth="1200"
+           alignment="CENTER"
+           style="-fx-text-fill: #66ff66; -fx-font-size: 16px;"/>
+
+    <!-- BOTÃO CONTINUAR -->
+    <Button text="▶ Continuar para o Boss" onAction="#continuarParaBoss"
+            layoutX="490" layoutY="580" prefWidth="300" prefHeight="55"
+            style="-fx-background-color: #cc3300; -fx-text-fill: white;
+                   -fx-font-weight: bold; -fx-background-radius: 10;
+                   -fx-font-size: 18px;"/>
+
+    <!-- BOTÃO FUGIR -->
+    <Button text="🏃 Voltar ao Acampamento" onAction="#voltarMenu"
+            layoutX="490" layoutY="650" prefWidth="300" prefHeight="40"
+            style="-fx-background-color: #333; -fx-text-fill: #aaa;
+                   -fx-background-radius: 8; -fx-font-size: 14px;"/>
+
+</AnchorPane>
