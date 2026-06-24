@@ -3,20 +3,27 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefWidth="1280" prefHeight="720"
-            style="-fx-background-color: #2e1a1a;"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controller.Jornada2Controller">
 
+    <!-- BACKGROUND -->
+    <ImageView fx:id="imgBackground"
+               layoutX="0" layoutY="0"
+               fitWidth="1280" fitHeight="720"
+               preserveRatio="false"/>
+
+    <!-- TOPO -->
     <HBox layoutX="0" layoutY="0" prefWidth="1280" prefHeight="60"
           alignment="CENTER_LEFT" spacing="20"
-          style="-fx-background-color: #1a0f0f; -fx-padding: 10 20 10 20;">
+          style="-fx-background-color: rgba(26,15,15,0.85); -fx-padding: 10 20 10 20;">
         <Label fx:id="labelArea" text="🏚️ Ruínas do Reino Caído"
                style="-fx-text-fill: #FFCC66; -fx-font-weight: bold;">
             <font><Font name="Serif" size="22.0"/></font>
@@ -34,45 +41,61 @@
         </HBox>
     </HBox>
 
-    <VBox layoutX="200" layoutY="80" prefWidth="880" prefHeight="440"
-          alignment="CENTER" spacing="30">
+    <!-- HERÓI (lado esquerdo) — ancorado pela base para não flutuar -->
+    <ImageView fx:id="imgHeroi"
+               AnchorPane.leftAnchor="60"
+               AnchorPane.bottomAnchor="220"
+               fitHeight="300"
+               preserveRatio="true"/>
 
-        <VBox alignment="CENTER" spacing="8">
-            <Label fx:id="labelNomeInimigo" text="Cavaleiro Corrompido"
-                   style="-fx-text-fill: #ff6666; -fx-font-weight: bold;">
-                <font><Font name="Serif" size="32.0"/></font>
-            </Label>
-            <ProgressBar fx:id="hpBarInimigo" progress="1.0" prefWidth="300"
-                         style="-fx-accent: #cc0000;"/>
-            <Label fx:id="labelHpInimigo" text="HP: 120 / 120"
-                   style="-fx-text-fill: #ff9999;">
-                <font><Font size="14.0"/></font>
-            </Label>
-        </VBox>
-
-        <Label fx:id="labelLog" text="O herói se aproxima..."
-               wrapText="true" prefWidth="700" alignment="CENTER"
-               style="-fx-text-fill: #cccccc; -fx-background-color: #1a0f0f;
-                      -fx-padding: 10; -fx-background-radius: 8;">
-            <font><Font size="15.0"/></font>
+    <!-- Stats do herói -->
+    <VBox AnchorPane.leftAnchor="60" AnchorPane.bottomAnchor="150"
+          prefWidth="200" alignment="CENTER" spacing="5">
+        <Label fx:id="labelNomeHeroi" text="Herói"
+               style="-fx-text-fill: #66ccff; -fx-font-weight: bold;">
+            <font><Font name="Serif" size="20.0"/></font>
         </Label>
-
-        <VBox alignment="CENTER" spacing="8">
-            <Label fx:id="labelNomeHeroi" text="Herói"
-                   style="-fx-text-fill: #66ccff; -fx-font-weight: bold;">
-                <font><Font name="Serif" size="28.0"/></font>
-            </Label>
-            <ProgressBar fx:id="hpBarHeroi" progress="1.0" prefWidth="300"
-                         style="-fx-accent: #0077cc;"/>
-            <Label fx:id="labelHpHeroi" text="HP: 100 / 100"
-                   style="-fx-text-fill: #99ddff;">
-                <font><Font size="14.0"/></font>
-            </Label>
-        </VBox>
+        <ProgressBar fx:id="hpBarHeroi" progress="1.0" prefWidth="200"
+                     style="-fx-accent: #0077cc;"/>
+        <Label fx:id="labelHpHeroi" text="HP: 100 / 100"
+               style="-fx-text-fill: #99ddff;">
+            <font><Font size="13.0"/></font>
+        </Label>
     </VBox>
 
-    <HBox layoutX="340" layoutY="560" spacing="20" alignment="CENTER"
-          prefWidth="600">
+    <!-- INIMIGO (lado direito) — ancorado pela base para não flutuar -->
+    <ImageView fx:id="imgInimigo"
+               AnchorPane.rightAnchor="60"
+               AnchorPane.bottomAnchor="220"
+               fitHeight="300"
+               preserveRatio="true"/>
+
+    <!-- Stats do inimigo -->
+    <VBox AnchorPane.rightAnchor="60" AnchorPane.bottomAnchor="150"
+          prefWidth="200" alignment="CENTER" spacing="5">
+        <Label fx:id="labelNomeInimigo" text="Cavaleiro Corrompido"
+               style="-fx-text-fill: #ff6666; -fx-font-weight: bold;">
+            <font><Font name="Serif" size="20.0"/></font>
+        </Label>
+        <ProgressBar fx:id="hpBarInimigo" progress="1.0" prefWidth="200"
+                     style="-fx-accent: #cc0000;"/>
+        <Label fx:id="labelHpInimigo" text="HP: 120 / 120"
+               style="-fx-text-fill: #ff9999;">
+            <font><Font size="13.0"/></font>
+        </Label>
+    </VBox>
+
+    <!-- LOG DE BATALHA (centro) -->
+    <Label fx:id="labelLog" text="O herói se aproxima..."
+           wrapText="true" prefWidth="380" alignment="CENTER"
+           layoutX="450" layoutY="360"
+           style="-fx-text-fill: #cccccc; -fx-background-color: rgba(26,15,15,0.85);
+                  -fx-padding: 12; -fx-background-radius: 8;">
+        <font><Font size="15.0"/></font>
+    </Label>
+
+    <!-- BOTÕES -->
+    <HBox layoutX="340" layoutY="580" spacing="20" alignment="CENTER" prefWidth="600">
         <Button fx:id="btnAtacar" text="⚔️ Atacar" onAction="#atacar"
                 prefWidth="180" prefHeight="50"
                 style="-fx-font-size: 18px; -fx-background-color: #cc3300;
@@ -87,9 +110,10 @@
                        -fx-text-fill: white; -fx-background-radius: 8;"/>
     </HBox>
 
+    <!-- RODAPÉ DE STATS -->
     <HBox layoutX="0" layoutY="660" prefWidth="1280" prefHeight="60"
           alignment="CENTER" spacing="40"
-          style="-fx-background-color: #1a0f0f; -fx-padding: 10;">
+          style="-fx-background-color: rgba(26,15,15,0.9); -fx-padding: 10;">
         <Label fx:id="labelDano" text="⚔️ Dano: 15"
                style="-fx-text-fill: #ff9966;"><font><Font size="15.0"/></font></Label>
         <Label fx:id="labelVida" text="❤️ Vida: 100"

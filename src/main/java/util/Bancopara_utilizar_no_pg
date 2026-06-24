@@ -1,0 +1,201 @@
+CREATE TABLE player (
+
+   id SERIAL PRIMARY KEY,
+
+   nome VARCHAR(100) NOT NULL,
+
+   skill_points INT DEFAULT 0,
+
+   meta_vida INT DEFAULT 0,
+   meta_dano INT DEFAULT 0,
+   meta_sorte INT DEFAULT 0,
+
+   total_kills INT DEFAULT 0,
+   total_runs INT DEFAULT 0,
+
+   criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE run (
+
+   id SERIAL PRIMARY KEY,
+
+   player_id INT REFERENCES player(id),
+
+   area_atual INT DEFAULT 1,
+
+   encontros INT DEFAULT 0,
+   kills INT DEFAULT 0,
+
+   moedas INT DEFAULT 0,
+
+   tempo_segundos INT DEFAULT 0,
+
+   boss_derrotado BOOLEAN DEFAULT FALSE,
+
+   morreu BOOLEAN DEFAULT FALSE,
+
+   pontuacao INT DEFAULT 0,
+
+   criada_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE area (
+
+   id SERIAL PRIMARY KEY,
+
+   nome VARCHAR(100),
+
+   descricao TEXT,
+
+   dificuldade INT
+);
+
+CREATE TABLE enemy (
+
+   id SERIAL PRIMARY KEY,
+
+   area_id INT REFERENCES area(id),
+
+   nome VARCHAR(100),
+
+   vida INT,
+   dano INT,
+
+   raridade VARCHAR(20),
+
+   experiencia INT,
+
+   moeda_drop INT
+);
+
+CREATE TABLE boss (
+
+   id SERIAL PRIMARY KEY,
+
+   area_id INT REFERENCES area(id),
+
+   nome VARCHAR(100),
+
+   vida INT,
+   dano INT,
+
+   recompensa TEXT
+);
+
+CREATE TABLE item (
+
+   id SERIAL PRIMARY KEY,
+
+   nome VARCHAR(100),
+
+   tipo VARCHAR(30),
+
+   dano INT DEFAULT 0,
+   vida INT DEFAULT 0,
+   sorte INT DEFAULT 0,
+
+   preco INT,
+
+   raridade VARCHAR(20)
+);
+
+CREATE TABLE inventory (
+
+   id SERIAL PRIMARY KEY,
+
+   run_id INT REFERENCES run(id),
+
+   item_id INT REFERENCES item(id),
+
+   equipado BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE shop_item (
+
+   id SERIAL PRIMARY KEY,
+
+   item_id INT REFERENCES item(id),
+
+   preco INT,
+
+   especial BOOLEAN DEFAULT FALSE
+);
+
+
+CREATE TABLE ranking (
+
+   id SERIAL PRIMARY KEY,
+
+   player_id INT REFERENCES player(id),
+
+   pontuacao INT,
+
+   kills INT,
+
+   bosses_derrotados INT,
+
+   criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE combat_log (
+
+   id SERIAL PRIMARY KEY,
+
+   run_id INT REFERENCES run(id),
+
+   descricao TEXT,
+
+   criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO area(nome, descricao, dificuldade) VALUES
+
+('Cripta dos Perdidos',
+'Mortos caminham eternamente.',
+1),
+
+('Ruínas do Reino Caído',
+'Ruínas de um império destruído.',
+2),
+
+('Túmulo do Anjo Esquecido',
+'Anjos corrompidos vigiam o local.',
+3);
+
+INSERT INTO enemy
+(nome, vida, dano, area_id, raridade, experiencia, moeda_drop)
+VALUES
+
+('Esqueleto', 50, 10, 1, 'Comum', 10, 5),
+('Zumbi', 70, 8, 1, 'Comum', 12, 6),
+('Espectro', 45, 15, 1, 'Raro', 20, 12),
+('Morcego Gigante', 40, 12, 1, 'Comum', 8, 4),
+
+('Cavaleiro Corrompido', 120, 25, 2, 'Comum', 30, 20),
+('Arqueiro Amaldiçoado', 90, 30, 2, 'Raro', 35, 22),
+
+('Querubim Corrompido', 250, 40, 3, 'Elite', 50, 40);
+
+
+INSERT INTO boss
+(nome, vida, dano, area_id, recompensa)
+VALUES
+
+('Michael Jackson', 300, 35, 1, 'Drop raro'),
+
+('Mark Invencível', 600, 60, 2, 'Equipamento lendário'),
+
+('Tung Tung Tung Sahur', 1000, 90, 3, 'Relíquia ancestral');
+
+INSERT INTO item
+(nome, tipo, dano, vida, sorte, preco, raridade)
+VALUES
+
+('Espada Enferrujada', 'ARMA', 10, 0, 0, 30, 'Comum'),
+
+('Capacete Sombrio', 'CAPACETE', 0, 15, 2, 50, 'Raro'),
+
+('Botas do Viajante', 'BOTA', 0, 5, 5, 45, 'Raro'),
+
+('Armadura Real', 'ARMADURA', 0, 40, 0, 120, 'Épico');

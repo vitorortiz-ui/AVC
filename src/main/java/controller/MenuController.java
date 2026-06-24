@@ -13,7 +13,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.Node;
 import javafx.stage.Stage;
-public class MenuController {
+public class MenuController { 
  
   @FXML
 private void switchToJornada() throws IOException {
@@ -23,6 +23,7 @@ private void switchToJornada() throws IOException {
     LojaController.heroiHpMax = 100 + SkillsController.getBonusVida();
     LojaController.heroiDano = 15 + SkillsController.getBonusDano();
     LojaController.heroiSorte = 5 + SkillsController.getBonusSorte();
+    LojaController.bossesDerrotados = 0;
     App.setRoot("Jornada");
 }
 @FXML

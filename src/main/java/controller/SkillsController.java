@@ -30,8 +30,8 @@ public class SkillsController {
     public static int getBonusDano()  { return nivelDano * 5; }
     public static int getBonusSorte() { return nivelSorte * 3; }
 private int getCustoProximoNivel(int nivelAtual) {
-    return (nivelAtual + 1) * 2;
-} 
+    return nivelAtual + 1;
+}
     @FXML
     public void initialize() {
         atualizar();

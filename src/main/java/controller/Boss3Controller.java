@@ -6,6 +6,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import model.Player;
 import model.Run;
 
@@ -20,28 +22,59 @@ public class Boss3Controller {
     @FXML private Button btnVoltar;
     @FXML private Button btnContinuar;
 
+    // ── IMAGENS ──────────────────────────────────────────────────────────────
+    @FXML private ImageView imgBoss;
+    @FXML private ImageView imgHeroi;
+    @FXML private ImageView imgBackground;
+    // ─────────────────────────────────────────────────────────────────────────
+
     private int heroiHp;
     private int heroiHpMax;
     private int heroiDano;
     private int heroiSorte;
     private int bossHpMax = 1000;
-    private int bossHp = bossHpMax;
-    private int bossDano = 90;
+    private int bossHp    = bossHpMax;
+    private int bossDano  = 90;
     private boolean venceu = false;
 
     @FXML
     public void initialize() {
-        heroiHp = LojaController.heroiHp;
+        heroiHp    = LojaController.heroiHp;
         heroiHpMax = LojaController.heroiHpMax;
-        heroiDano = LojaController.heroiDano;
+        heroiDano  = LojaController.heroiDano;
         heroiSorte = LojaController.heroiSorte;
+
+        carregarImagens();
         atualizarTela();
         labelLog.setText("Tung Tung Tung Sahur emerge das trevas ancestrais...");
     }
 
+    // ── CARREGA IMAGENS ───────────────────────────────────────────────────────
+    private void carregarImagens() {
+        imgBoss.setImage(carregarImagem("/imagens/TTT.png"));
+        imgBoss.setFitHeight(320); // boss final maior que todos
+        imgBoss.setPreserveRatio(true);
+
+        imgHeroi.setImage(carregarImagem("/imagens/Guerreiro.png"));
+        imgHeroi.setFitHeight(200);
+        imgHeroi.setPreserveRatio(true);
+
+        imgBackground.setImage(carregarImagem("/imagens/jornada3.png"));
+    }
+
+    private Image carregarImagem(String caminho) {
+        var stream = getClass().getResourceAsStream(caminho);
+        if (stream == null) {
+            System.err.println("IMAGEM NÃO ENCONTRADA: " + caminho);
+            return null;
+        }
+        return new Image(stream);
+    }
+    // ─────────────────────────────────────────────────────────────────────────
+
     @FXML
     private void atacarBoss() {
-        int danoHeroi = heroiDano + (int)(Math.random() * 8);
+        int danoHeroi     = heroiDano + (int)(Math.random() * 8);
         int chanceCritico = 10 + heroiSorte;
         if ((int)(Math.random() * 100) < chanceCritico) {
             danoHeroi *= 2;
@@ -49,6 +82,7 @@ public class Boss3Controller {
         } else {
             labelLog.setText("Você causou " + danoHeroi + " de dano no boss.");
         }
+
         bossHp -= danoHeroi;
         if (bossHp < 0) bossHp = 0;
         atualizarTela();
@@ -71,6 +105,7 @@ public class Boss3Controller {
     }
 
     private void vencer() {
+        LojaController.bossesDerrotados++;
         venceu = true;
         btnAtacar.setVisible(false);
         btnContinuar.setVisible(true);
@@ -78,28 +113,29 @@ public class Boss3Controller {
         labelLog.setText("🏆 VITÓRIA! Você derrotou Tung Tung Tung Sahur e completou a campanha!");
         SkillsController.skillPoints += 10;
 
-        LojaController.heroiHp = heroiHp;
+        LojaController.heroiHp    = heroiHp;
         LojaController.heroiHpMax = heroiHpMax;
 
         finalizarRun(false, true);
     }
 
     private void morrer() {
-        btnAtacar.setVisible(false);
-        btnContinuar.setVisible(true);
-        btnContinuar.setText("Voltar ao Acampamento");
-        labelLog.setText("💀 Você foi derrotado por Tung Tung Tung Sahur...");
         finalizarRun(true, false);
         model.Inventario.limpar();
+        btnAtacar.setVisible(false);
+        btnVoltar.setVisible(false);
+        btnContinuar.setVisible(true);
+        btnContinuar.setText("💀 Voltar ao Acampamento");
+        labelLog.setText("💀 Você foi derrotado por Tung Tung Tung Sahur...");
     }
 
     private void finalizarRun(boolean morreu, boolean bossDerrotado) {
         Player player = LoginController.playerAtual;
         if (player == null) return;
 
-        int kills = LojaController.kills;
-        int moedas = LojaController.moedas;
-        int pontuacao = kills + moedas + (bossDerrotado ? 1 : 0);
+        int kills     = LojaController.kills;
+        int moedas    = LojaController.moedas;
+        int pontuacao = kills + moedas + LojaController.bossesDerrotados;
 
         Run run = new Run();
         run.setPlayerId(player.getId());
@@ -112,7 +148,7 @@ public class Boss3Controller {
         run.setPontuacao(pontuacao);
 
         new DAO.RunDAO().salvar(run);
-        new DAO.RankingDAO().salvar(player.getId(), pontuacao, kills, bossDerrotado ? 1 : 0);
+        new DAO.RankingDAO().salvar(player.getId(), pontuacao, kills, LojaController.bossesDerrotados);
 
         player.setTotalRuns(player.getTotalRuns() + 1);
         player.setSkillPoints(SkillsController.skillPoints);

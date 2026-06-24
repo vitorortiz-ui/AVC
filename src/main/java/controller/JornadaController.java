@@ -6,7 +6,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import DAO.PlayerDAO;
+
 public class JornadaController {
 
     @FXML private Label labelArea;
@@ -27,24 +30,34 @@ public class JornadaController {
     @FXML private Button btnFugir;
     @FXML private Button btnContinuar;
 
-    // Stats do herói
-private int heroiHpMax = 100 + SkillsController.getBonusVida();
-private int heroiHp    = 100 + SkillsController.getBonusVida();
-private int heroiDano  = 15  + SkillsController.getBonusDano();
-private int heroiSorte = 5   + SkillsController.getBonusSorte();
-    private int moedas = 0;
-    private int skillPoints = 0;
-private int kills = 0;
-    // Estado da run
-    private int encontroAtual = 1;
-    private int totalEncontros = 5;
-    private int areaAtual = 1;
+    // ── IMAGENS ──────────────────────────────────────────────────────────────
+    @FXML private ImageView imgInimigo;
+    @FXML private ImageView imgHeroi;
+    @FXML private ImageView imgBackground;
 
-    // Inimigo atual
-    private String[] nomesInimigos = {"Esqueleto", "Zumbi", "Espectro", "Morcego Gigante"};
-    private int[] vidaInimigos = {50, 70, 45, 40};
-    private int[] danoInimigos = {10, 8, 15, 12};
-    private int[] moedasInimigos = {5, 6, 12, 4};
+    private Image[] imagensInimigos;
+    // ─────────────────────────────────────────────────────────────────────────
+
+    // Stats do herói
+    private int heroiHpMax = 100 + SkillsController.getBonusVida();
+    private int heroiHp    = 100 + SkillsController.getBonusVida();
+    private int heroiDano  = 15  + SkillsController.getBonusDano();
+    private int heroiSorte = 5   + SkillsController.getBonusSorte();
+    private int moedas     = 0;
+    private int skillPoints = 0;
+    private int kills      = 0;
+
+    // Estado da run
+    private int encontroAtual  = 1;
+    private int totalEncontros = 5;
+    private int areaAtual      = 1;
+
+    // Inimigos — ordem igual ao array de imagens
+    // 0=Esqueleto, 1=Zumbi, 2=Espectro, 3=Morcego Gigante
+    private String[] nomesInimigos  = {"Esqueleto", "Zumbi", "Espectro", "Morcego Gigante"};
+    private int[]    vidaInimigos   = {50, 70, 45, 40};
+    private int[]    danoInimigos   = {10, 8, 15, 12};
+    private int[]    moedasInimigos = {5, 6, 12, 4};
 
     private int inimigoIndex;
     private int inimigoHpMax;
@@ -52,32 +65,62 @@ private int kills = 0;
     private int inimigoDano;
     private int inimigoMoedas;
 
-   @FXML
-public void initialize() {
-    System.out.println("=== NOVA JORNADA INICIADA ===");
-    System.out.println("heroiDano: " + heroiDano);
-    System.out.println("heroiHpMax: " + heroiHpMax);
-    System.out.println("heroiSorte: " + heroiSorte);
-    System.out.println("Inventario.arma: " + model.Inventario.arma);
-    System.out.println("Inventario.armadura: " + model.Inventario.armadura);
-    System.out.println("Inventario.bota: " + model.Inventario.bota);
-    System.out.println("Inventario.capacete: " + model.Inventario.capacete);
+    @FXML
+    public void initialize() {
+        System.out.println("=== NOVA JORNADA INICIADA ===");
+        System.out.println("heroiDano: " + heroiDano);
+        System.out.println("heroiHpMax: " + heroiHpMax);
+        System.out.println("heroiSorte: " + heroiSorte);
 
-    atualizarStats();
-    novoInimigo();
-}
+        carregarImagens();
+        atualizarStats();
+        novoInimigo();
+    }
+
+    // ── CARREGA TODAS AS IMAGENS UMA ÚNICA VEZ ───────────────────────────────
+    private void carregarImagens() {
+        // Ordem igual ao array nomesInimigos:
+        // 0=Esqueleto, 1=Zumbi, 2=Espectro, 3=Morcego Gigante
+        imagensInimigos = new Image[]{
+            carregarImagem("/imagens/esqueleto.png"),
+            carregarImagem("/imagens/zumbi.png"),
+            carregarImagem("/imagens/espectro.png"), 
+            carregarImagem("/imagens/morcego.png")
+        };
+
+        imgHeroi.setImage(carregarImagem("/imagens/Guerreiro.png"));
+        imgHeroi.setFitHeight(200);
+        imgHeroi.setPreserveRatio(true);
+
+        imgBackground.setImage(carregarImagem("/imagens/jornada1.png"));
+    }
+
+    private Image carregarImagem(String caminho) {
+        var stream = getClass().getResourceAsStream(caminho);
+        if (stream == null) {
+            System.err.println("IMAGEM NÃO ENCONTRADA: " + caminho);
+            return null;
+        }
+        return new Image(stream);
+    }
+    // ─────────────────────────────────────────────────────────────────────────
 
     private void novoInimigo() {
-        inimigoIndex = (int) (Math.random() * nomesInimigos.length);
-        inimigoHpMax = vidaInimigos[inimigoIndex];
-        inimigoHp = inimigoHpMax;
-        inimigoDano = danoInimigos[inimigoIndex];
+        inimigoIndex  = (int) (Math.random() * nomesInimigos.length);
+        inimigoHpMax  = vidaInimigos[inimigoIndex];
+        inimigoHp     = inimigoHpMax;
+        inimigoDano   = danoInimigos[inimigoIndex];
         inimigoMoedas = moedasInimigos[inimigoIndex];
 
         labelNomeInimigo.setText(nomesInimigos[inimigoIndex]);
         labelEncontro.setText("Encontro " + encontroAtual + " / " + totalEncontros);
         atualizarHpInimigo();
         atualizarHpHeroi();
+
+        // Troca imagem e mantém altura uniforme
+        imgInimigo.setImage(imagensInimigos[inimigoIndex]);
+        imgInimigo.setFitHeight(200);
+        imgInimigo.setPreserveRatio(true);
 
         btnAtacar.setVisible(true);
         btnFugir.setVisible(true);
@@ -88,45 +131,50 @@ public void initialize() {
 
     @FXML
     private void atacar() {
-        // Herói ataca
-       int danoHeroi = heroiDano + (int)(Math.random() * 5);
-inimigoHp -= danoHeroi;
+        int danoHeroi     = heroiDano + (int)(Math.random() * 5);
+        int chanceCritico = 10 + heroiSorte;
+        boolean critico   = (int)(Math.random() * 100) < chanceCritico;
+        if (critico) danoHeroi *= 2;
 
-if (inimigoHp < 0) inimigoHp = 0;
-atualizarHpInimigo();
+        inimigoHp -= danoHeroi;
+        if (inimigoHp < 0) inimigoHp = 0;
+        atualizarHpInimigo();
 
-if (inimigoHp <= 0) {
-    moedas += inimigoMoedas;
+        if (inimigoHp <= 0) {
+            int ouroBonus = (int)(inimigoMoedas * heroiSorte * 0.05);
+            int ouroTotal = inimigoMoedas + ouroBonus;
+            moedas      += ouroTotal;
+            skillPoints += 1;
+            kills       += 1;
+            SkillsController.skillPoints += 1;
 
-    
-   skillPoints += 1;
-    kills += 1;
-   SkillsController.skillPoints += 1;
+            model.Player player = LoginController.playerAtual;
+            if (player != null) {
+                player.setSkillPoints(SkillsController.skillPoints);
+                player.setTotalKills(player.getTotalKills() + 1);
+                new DAO.PlayerDAO().atualizarSkills(player);
+            }
 
-    model.Player player = LoginController.playerAtual;
-if (player != null) {
-    player.setSkillPoints(SkillsController.skillPoints);
-    player.setTotalKills(player.getTotalKills() + 1);
-    new PlayerDAO().atualizarSkills(player);
-}
-     
-    labelLog.setText("Você derrotou o " + nomesInimigos[inimigoIndex] +
-            "! +" + inimigoMoedas + " moedas.");
-    atualizarStats();
+            labelLog.setText((critico ? "🔥 CRÍTICO! " : "") +
+                    "Você derrotou o " + nomesInimigos[inimigoIndex] +
+                    "! +" + ouroTotal + " moedas" +
+                    (ouroBonus > 0 ? " (+" + ouroBonus + " bônus sorte)" : "") + ".");
 
-    btnAtacar.setVisible(false);
-    btnFugir.setVisible(false);
-    btnContinuar.setVisible(true);
-    return;
-}
+            atualizarStats();
+            btnAtacar.setVisible(false);
+            btnFugir.setVisible(false);
+            btnContinuar.setVisible(true);
+            return;
+        }
 
-        // Inimigo ataca
+        // Inimigo contra-ataca
         int danoInimigo = inimigoDano + (int)(Math.random() * 5);
         heroiHp -= danoInimigo;
         if (heroiHp < 0) heroiHp = 0;
         atualizarHpHeroi();
 
-        labelLog.setText("Você causou " + danoHeroi + " de dano. " +
+        labelLog.setText((critico ? "🔥 CRÍTICO! " : "") +
+                "Você causou " + danoHeroi + " de dano. " +
                 nomesInimigos[inimigoIndex] + " causou " + danoInimigo + " de dano.");
 
         if (heroiHp <= 0) {
@@ -134,35 +182,34 @@ if (player != null) {
         }
     }
 
- @FXML
-private void continuar() {
-    System.out.println("CLICOU CONTINUAR");
+    @FXML
+    private void continuar() {
+        System.out.println("CLICOU CONTINUAR");
+        encontroAtual++;
 
-    encontroAtual++;
+        if (encontroAtual > totalEncontros) {
+            System.out.println("TENTANDO ABRIR LOJA");
 
-    if (encontroAtual > totalEncontros) {
-        System.out.println("TENTANDO ABRIR LOJA");
+            LojaController.moedas        = moedas;
+            LojaController.heroiHp       = heroiHp;
+            LojaController.heroiHpMax    = heroiHpMax;
+            LojaController.heroiDano     = heroiDano;
+            LojaController.heroiSorte    = heroiSorte;
+            LojaController.kills         = kills;
+            LojaController.areaAtual     = areaAtual;
+            LojaController.encontroAtual = encontroAtual;
 
-        LojaController.moedas = moedas;
-        LojaController.heroiHp = heroiHp;
-        LojaController.heroiHpMax = heroiHpMax;
-        LojaController.heroiDano = heroiDano;
-        LojaController.heroiSorte = heroiSorte;
-    LojaController.kills = kills;
-  LojaController.areaAtual = areaAtual;
-  LojaController.encontroAtual = encontroAtual;
-        try {
-            App.setRoot("Loja");
-        } catch (IOException e) {
-            e.printStackTrace();
-            labelLog.setText("Erro ao abrir loja.");
+            try {
+                App.setRoot("Loja");
+            } catch (IOException e) {
+                e.printStackTrace();
+                labelLog.setText("Erro ao abrir loja.");
+            }
+            return;
         }
 
-        return;
+        novoInimigo();
     }
-
-    novoInimigo();
-}
 
     @FXML
     private void fugir() throws IOException {
@@ -174,51 +221,72 @@ private void continuar() {
         App.setRoot("Menu");
     }
 
-   @FXML
-private void abrirInventario() {
-    try {
-        javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
-            getClass().getResource("/com/mycompany/avc/Inventario.fxml")
-        );
-        javafx.scene.Parent root = loader.load();
-        javafx.stage.Stage stage = new javafx.stage.Stage();
-        stage.setTitle("Inventário");
-        stage.setScene(new javafx.scene.Scene(root));
-        stage.show();
-    } catch (Exception e) {
-        e.printStackTrace();
+    @FXML
+    private void abrirInventario() {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                getClass().getResource("/com/mycompany/avc/Inventario.fxml")
+            );
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage stage = new javafx.stage.Stage();
+            stage.setTitle("Inventário");
+            stage.setScene(new javafx.scene.Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
-}
 
- private void morrer() {
-    model.Inventario.limpar();
+    private void morrer() {
+        finalizarRun(true, false);
+        model.Inventario.limpar();
 
-    // Reseta também os estáticos da Loja
-    LojaController.heroiHp = 100 + SkillsController.getBonusVida();
-    LojaController.heroiHpMax = 100 + SkillsController.getBonusVida();
-    LojaController.heroiDano = 15 + SkillsController.getBonusDano();
-    LojaController.heroiSorte = 5 + SkillsController.getBonusSorte();
-    LojaController.moedas = 0;
+        LojaController.heroiHp    = 100 + SkillsController.getBonusVida();
+        LojaController.heroiHpMax = 100 + SkillsController.getBonusVida();
+        LojaController.heroiDano  = 15  + SkillsController.getBonusDano();
+        LojaController.heroiSorte = 5   + SkillsController.getBonusSorte();
+        LojaController.moedas     = 0;
 
-    heroiHpMax = 100 + SkillsController.getBonusVida();
-    heroiHp    = heroiHpMax;
-    heroiDano  = 15 + SkillsController.getBonusDano();
-    heroiSorte = 5  + SkillsController.getBonusSorte();
+        heroiHpMax = 100 + SkillsController.getBonusVida();
+        heroiHp    = heroiHpMax;
+        heroiDano  = 15  + SkillsController.getBonusDano();
+        heroiSorte = 5   + SkillsController.getBonusSorte();
 
-    btnAtacar.setVisible(false);
-    btnFugir.setVisible(false);
-    btnContinuar.setVisible(false);
+        btnAtacar.setVisible(false);
+        btnFugir.setVisible(false);
+        btnContinuar.setVisible(false);
 
-    labelLog.setText("Você morreu... Voltando ao acampamento.");
+        labelLog.setText("Você morreu... Voltando ao acampamento.");
 
-    try {
-        App.setRoot("Menu");
-    } catch (IOException e) {
-        e.printStackTrace();
+        try {
+            App.setRoot("Menu");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
- finalizarRun(true, false);
-    model.Inventario.limpar();
- }
+
+    private void finalizarRun(boolean morreu, boolean bossDerrotado) {
+        model.Player player = LoginController.playerAtual;
+        if (player == null) return;
+
+        int pontuacao = kills + moedas + (bossDerrotado ? 1 : 0);
+
+        model.Run run = new model.Run();
+        run.setPlayerId(player.getId());
+        run.setAreaAtual(areaAtual);
+        run.setEncontros(encontroAtual);
+        run.setKills(kills);
+        run.setMoedas(moedas);
+        run.setBossDerrotado(bossDerrotado);
+        run.setMorreu(morreu);
+        run.setPontuacao(pontuacao);
+
+        new DAO.RunDAO().salvar(run);
+        new DAO.RankingDAO().salvar(player.getId(), pontuacao, kills, bossDerrotado ? 1 : 0);
+
+        player.setTotalRuns(player.getTotalRuns() + 1);
+        new DAO.PlayerDAO().atualizarSkills(player);
+    }
 
     private void atualizarHpInimigo() {
         hpBarInimigo.setProgress((double) inimigoHp / inimigoHpMax);
@@ -237,27 +305,4 @@ private void abrirInventario() {
         labelSkillPoints.setText("✨ SP: " + skillPoints);
         labelMoedas.setText("💰 " + moedas + " moedas");
     }
-
-private void finalizarRun(boolean morreu, boolean bossDerrotado) {
-    model.Player player = LoginController.playerAtual;
-    if (player == null) return;
-
-    int pontuacao = kills + moedas + (bossDerrotado ? 1 : 0);
-
-    model.Run run = new model.Run();
-    run.setPlayerId(player.getId());
-    run.setAreaAtual(areaAtual);
-    run.setEncontros(encontroAtual);
-    run.setKills(kills);
-    run.setMoedas(moedas);
-    run.setBossDerrotado(bossDerrotado);
-    run.setMorreu(morreu);
-    run.setPontuacao(pontuacao);
-
-    new DAO.RunDAO().salvar(run);
-    new DAO.RankingDAO().salvar(player.getId(), pontuacao, kills, bossDerrotado ? 1 : 0);
-
-    player.setTotalRuns(player.getTotalRuns() + 1);
-    new DAO.PlayerDAO().atualizarSkills(player);
-}
 }

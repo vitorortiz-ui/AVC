@@ -7,22 +7,30 @@ import java.util.List;
 public class RankingDAO {
 
     public void salvar(int playerId, int pontuacao, int kills, int bossesDerrotados) {
-        String sql = "INSERT INTO ranking(player_id, pontuacao, kills, bosses_derrotados) " +
-                     "VALUES (?, ?, ?, ?)";
+    System.out.println("=== SALVANDO RANKING ===");
+    System.out.println("playerId: " + playerId);
+    System.out.println("pontuacao: " + pontuacao);
+    System.out.println("kills: " + kills);
+    System.out.println("bossesDerrotados: " + bossesDerrotados);
+    
+    String sql = "INSERT INTO ranking(player_id, pontuacao, kills, bosses_derrotados) " +
+                 "VALUES (?, ?, ?, ?)";
 
-        try (Connection conn = Conexao.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+    try (Connection conn = Conexao.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setInt(1, playerId);
-            stmt.setInt(2, pontuacao);
-            stmt.setInt(3, kills);
-            stmt.setInt(4, bossesDerrotados);
+        stmt.setInt(1, playerId);
+        stmt.setInt(2, pontuacao);
+        stmt.setInt(3, kills);
+        stmt.setInt(4, bossesDerrotados);
 
-            stmt.executeUpdate();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        stmt.executeUpdate();
+        System.out.println("✅ Ranking salvo com sucesso!");
+    } catch (Exception e) {
+        System.out.println("❌ Erro ao salvar ranking:");
+        e.printStackTrace();
     }
+}
 
    public List<String> buscarTop10() {
     List<String> ranking = new ArrayList<>();

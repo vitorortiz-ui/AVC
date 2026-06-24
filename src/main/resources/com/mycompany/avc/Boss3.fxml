@@ -1,53 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 <AnchorPane prefWidth="1280" prefHeight="720"
-            style="-fx-background-color: #0b1610;"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controller.Boss3Controller">
-   <Label text="☠️ BOSS FINAL"
-           layoutX="450" layoutY="40"
+
+    <!-- BACKGROUND -->
+    <ImageView fx:id="imgBackground"
+               layoutX="0" layoutY="0"
+               fitWidth="1280" fitHeight="720"
+               preserveRatio="false"/>
+
+    <!-- Título BOSS FINAL -->
+    <Label text="☠️ BOSS FINAL"
+           layoutX="450" layoutY="20"
            style="-fx-text-fill: #ff4444; -fx-font-weight: bold;">
         <font><Font size="42"/></font>
     </Label>
-    <VBox layoutX="390" layoutY="130" prefWidth="500" alignment="CENTER" spacing="15">
-        <Label fx:id="labelNomeBoss" text="Tung Tung Tung Sahur"
-               style="-fx-text-fill: #ff6666; -fx-font-weight: bold;">
-            <font><Font size="34"/></font>
+
+    <!-- HERÓI (lado esquerdo) -->
+    <ImageView fx:id="imgHeroi"
+               layoutX="80" layoutY="310"
+               fitHeight="200"
+               preserveRatio="true"/>
+    <VBox layoutX="60" layoutY="490" prefWidth="200" alignment="CENTER" spacing="5">
+        <Label text="Herói" style="-fx-text-fill: #66ccff; -fx-font-weight: bold;">
+            <font><Font size="16"/></font>
         </Label>
-        <ProgressBar fx:id="hpBarBoss" prefWidth="420" progress="1.0"
-                     style="-fx-accent: #cc0000;"/>
-        <Label fx:id="labelHpBoss" text="HP: 1000 / 1000"
-               style="-fx-text-fill: #ff9999;">
-            <font><Font size="18"/></font>
-        </Label>
-    </VBox>
-    <Label fx:id="labelLog"
-           text="Tung Tung Tung Sahur emerge das trevas ancestrais..."
-           layoutX="190" layoutY="330" prefWidth="900"
-           alignment="CENTER" wrapText="true"
-           style="-fx-text-fill: #ddd; -fx-background-color: #0f2018; -fx-padding: 15; -fx-background-radius: 10;">
-        <font><Font size="18"/></font>
-    </Label>
-    <VBox layoutX="420" layoutY="450" prefWidth="440" alignment="CENTER" spacing="10">
         <Label fx:id="labelHpHeroi" text="Seu HP: 100 / 100"
                style="-fx-text-fill: #66ccff;">
-            <font><Font size="18"/></font>
+            <font><Font size="14"/></font>
         </Label>
-        <ProgressBar fx:id="hpBarHeroi" prefWidth="360" progress="1.0"
+        <ProgressBar fx:id="hpBarHeroi" prefWidth="200" progress="1.0"
                      style="-fx-accent: #0077cc;"/>
     </VBox>
-    <HBox layoutX="360" layoutY="570" spacing="25">
+
+    <!-- BOSS (lado direito) — Boss Final é maior, 320px -->
+    <ImageView fx:id="imgBoss"
+               layoutX="940" layoutY="230"
+               fitHeight="320"
+               preserveRatio="true"/>
+    <VBox layoutX="930" layoutY="520" prefWidth="290" alignment="CENTER" spacing="5">
+        <Label fx:id="labelNomeBoss" text="Tung Tung Tung Sahur"
+               style="-fx-text-fill: #ff6666; -fx-font-weight: bold;">
+            <font><Font size="18"/></font>
+        </Label>
+        <Label fx:id="labelHpBoss" text="HP: 1000 / 1000"
+               style="-fx-text-fill: #ff9999;">
+            <font><Font size="14"/></font>
+        </Label>
+        <ProgressBar fx:id="hpBarBoss" prefWidth="290" progress="1.0"
+                     style="-fx-accent: #cc0000;"/>
+    </VBox>
+
+    <!-- LOG DE BATALHA (centro) -->
+    <Label fx:id="labelLog"
+           text="Tung Tung Tung Sahur emerge das trevas ancestrais..."
+           layoutX="300" layoutY="350" prefWidth="680"
+           alignment="CENTER" wrapText="true"
+           style="-fx-text-fill: #ddd; -fx-background-color: rgba(15,32,24,0.92);
+                  -fx-padding: 15; -fx-background-radius: 10;">
+        <font><Font size="16"/></font>
+    </Label>
+
+    <!-- BOTÕES -->
+    <HBox layoutX="310" layoutY="590" spacing="25">
         <Button fx:id="btnAtacar" text="⚔️ Atacar Boss" onAction="#atacarBoss"
                 prefWidth="220" prefHeight="55"
-                style="-fx-background-color: #cc3300; -fx-text-fill: white; -fx-font-size: 18px;"/>
+                style="-fx-background-color: #cc3300; -fx-text-fill: white; -fx-font-size: 17px;"/>
         <Button fx:id="btnVoltar" text="🏕️ Voltar ao Menu" onAction="#voltarMenu"
                 prefWidth="220" prefHeight="55"
-                style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-size: 18px;"/>
+                style="-fx-background-color: #333; -fx-text-fill: white; -fx-font-size: 17px;"/>
         <Button fx:id="btnContinuar" text="Continuar" onAction="#continuar"
                 prefWidth="220" prefHeight="55" visible="false"
-                style="-fx-background-color: #226622; -fx-text-fill: white; -fx-font-size: 18px;"/>
+                style="-fx-background-color: #226622; -fx-text-fill: white; -fx-font-size: 17px;"/>
     </HBox>
+
 </AnchorPane>
